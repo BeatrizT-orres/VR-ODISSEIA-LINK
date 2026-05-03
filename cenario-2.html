@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.jsdelivr.net/npm/aframe-event-set-component@5/dist/aframe-event-set-component.min.js"></script>
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backrooms</title>
+</head>
+<body>
+    <a-scene>
+        <a-camera>
+            <a-cursor color="red"></a-cursor>
+        </a-camera>
+
+        <a-assets>
+            <img id="portal" src="./imagens/portal.png">
+        </a-assets>
+
+        <a-assets>
+            <video id="terror" src="./videos/terror.mp4" autoplay loop playsinline webkit-playsinline></video>
+        </a-assets>
+
+        <a-videosphere src="#terror" stereo="left"></a-videosphere>
+        <a-videosphere src="#terror" stereo="right"></a-videosphere>
+
+        
+             <a-entity
+             id="btn_voltar"
+                btn-hover
+                position="0 0.3 -2"
+                animation__float="
+                property: position;
+                from: 0 0.3 -2;
+                to: 0 1 -2;
+                dir: alternate;
+                dur: 1800;
+                repeat: loop;
+                easing: easeInOutSine"
+             >
+             
+    <!-- Corpo do botão -->
+    <a-plane
+      id="btn-face"
+      width="2" height="0.45"
+      material="transparent: true; opacity: 0; shader: flat"
+      class="clickable">
+
+
+      <!-- Linha brilhante no topo -->
+      <!-- <a-plane
+        width="1.96" height="0.018"
+        material="color: #8877FF; opacity: 0.9; shader: flat; transparent: true"
+        position="0 0.216 0.001">
+      </a-plane>
+  -->
+
+      <!-- Texto -->
+       <a-text
+        value=""
+        position="2 0.3 0.01"
+        color="#FFFFFF"
+        width="1.8"
+        letter-spacing="6"
+        align="center">
+      </a-text>
+
+      <a-image src="#portal" position="4 0.3 1.5" rotation="0 100 0" height="5" width="5"></a-image>
+    </a-plane>
+        <a-sky src="#terror"></a-sky>
+    </a-scene>
+    <script src="index.js"></script>
+</body>
+</html>
